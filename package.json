@@ -1,0 +1,13 @@
+{
+  "name": "creatormetrics",
+  "version": "0.1.0",
+  "description": "Free open-source offline creator analytics dashboard — import video CSV, charts and insights in your browser. Hindi + English.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Bhavishya Rajput",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8000"
+  },
+  "engines": { "node": ">=18" }
+}

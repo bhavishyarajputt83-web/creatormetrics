@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreatorMetrics — Offline Creator Analytics Dashboard</title>
+<meta name="description" content="Free open-source creator analytics dashboard. Import your video CSV, see views, engagement, charts and insights — fully offline, data never leaves your browser.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="assets/logo.svg" alt="CreatorMetrics logo" width="44" height="44">
+  <div>
+    <h1>CreatorMetrics</h1>
+    <p data-i18n="tagline">Offline creator analytics — aapka data browser se bahar nahi jaata.</p>
+  </div>
+  <button id="langToggle" type="button">English</button>
+</header>
+
+<main>
+  <section class="card" id="importCard">
+    <h2 data-i18n="importTitle">1. Apna CSV import karo</h2>
+    <p data-i18n="importHelp">Columns: date, title, platform, views, likes, comments, shares, saves, follows. Format guide: docs/CSV-FORMAT.md</p>
+    <div class="row">
+      <label class="btn">
+        <span data-i18n="chooseFile">CSV file chuno</span>
+        <input id="fileInput" type="file" accept=".csv,text/csv" hidden>
+      </label>
+      <button id="sampleBtn" type="button" data-i18n="loadSample">Sample data dekho (SAMPLE)</button>
+      <button id="clearBtn" type="button" data-i18n="clear">Data saaf karo</button>
+    </div>
+    <details>
+      <summary data-i18n="pasteTitle">Ya CSV yahan paste karo</summary>
+      <textarea id="pasteArea" rows="6" placeholder="date,title,platform,views,likes,comments,shares,saves,follows"></textarea>
+      <button id="pasteBtn" type="button" data-i18n="pasteLoad">Paste kiya data load karo</button>
+    </details>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section class="card" id="filterCard" hidden>
+    <h2 data-i18n="filterTitle">2. Filter</h2>
+    <div class="row">
+      <label><span data-i18n="platform">Platform</span>
+        <select id="platformFilter"><option value="all">All</option></select>
+      </label>
+      <label><span data-i18n="from">From</span> <input id="fromDate" type="date"></label>
+      <label><span data-i18n="to">To</span> <input id="toDate" type="date"></label>
+      <button id="exportBtn" type="button" data-i18n="export">Markdown report export karo</button>
+    </div>
+  </section>
+
+  <section id="dashboard" hidden>
+    <div class="cards" id="statCards"></div>
+    <div class="grid">
+      <div class="card"><h3 data-i18n="viewsOverTime">Views over time</h3><div id="chartTime"></div></div>
+      <div class="card"><h3 data-i18n="engByPlatform">Engagement rate by platform</h3><div id="chartPlatform"></div></div>
+      <div class="card wide"><h3 data-i18n="top10">Top 10 videos (views)</h3><div id="chartTop"></div></div>
+      <div class="card wide"><h3 data-i18n="insights">Insights (sirf aapke data se)</h3><ul id="insightList"></ul></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>CreatorMetrics v0.1.0 · MIT License · <span data-i18n="privacy">Privacy: sab calculation isi browser me hoti hai, koi server nahi, koi tracking nahi.</span></p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
